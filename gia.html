@@ -174,7 +174,7 @@ body:not(.admin) .prod .nm{min-height:0}
 #whoBox{display:none}
 body:not(.admin) .stat{display:none}
 body:not(.admin) .stat,body:not(.admin) #live{display:none}
-/* Giao diện Tết: hoa đào, hoa mai mờ làm nền. Tự bật 20/1 đến 20/2/2027, chỉ ở chế độ sáng. ?tet=1 để xem thử, ?tet=0 để tắt */
+/* Giao diện Tết: hoa đào, hoa mai mờ làm nền. Tự bật 2/12/2026 đến 20/2/2027, chỉ ở chế độ sáng. ?tet=1 để xem thử, ?tet=0 để tắt */
 #tetLayer{display:none;position:fixed;top:0;left:50%;width:min(100vw,480px);height:100%;transform:translateX(-50%);overflow:hidden;pointer-events:none;z-index:0}
 #tetLayer .it{position:absolute}
 #tetLayer .it svg{display:block;width:100%;height:auto}
@@ -1094,7 +1094,7 @@ html[data-theme="light"] body.tet .card{background:rgba(255,255,255,.3)}
   (function(){
     var q = /[?&]tet=(\d)/.exec(location.search), on;
     if (q) on = q[1] === '1';
-    else { var n = new Date(), t = n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate(); on = t >= 20270120 && t <= 20270220; }
+    else { var n = new Date(), t = n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate(); on = t >= 20261202 && t <= 20270220; }
     if (!on) return;
     var PD = 'M0 0 C-30 -14 -34 -44 -14 -56 C-8 -60 -3 -57 0 -52 C3 -57 8 -60 14 -56 C34 -44 30 -14 0 0Z';
     var PM = 'M0 0 C-24 -14 -26 -46 0 -58 C26 -46 24 -14 0 0Z';
