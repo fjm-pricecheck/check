@@ -174,6 +174,20 @@ body:not(.admin) .prod .nm{min-height:0}
 #whoBox{display:none}
 body:not(.admin) .stat{display:none}
 body:not(.admin) .stat,body:not(.admin) #live{display:none}
+/* Giao diện Tết: hoa đào, hoa mai mờ làm nền. Tự bật 20/1 đến 20/2/2027, chỉ ở chế độ sáng. ?tet=1 để xem thử, ?tet=0 để tắt */
+#tetLayer{display:none;position:fixed;top:0;left:50%;width:min(100vw,480px);height:100%;transform:translateX(-50%);overflow:hidden;pointer-events:none;z-index:0}
+#tetLayer .it{position:absolute}
+#tetLayer .it svg{display:block;width:100%;height:auto}
+@media (prefers-color-scheme: light){
+  body.tet{background:linear-gradient(180deg,#fbf1dc 0%,#f6e6c2 100%)}
+  body.tet #tetLayer{display:block}
+  body.tet .wrap{position:relative;z-index:1}
+  body.tet .card{background:rgba(255,255,255,.3)}
+}
+html[data-theme="light"] body.tet{background:linear-gradient(180deg,#fbf1dc 0%,#f6e6c2 100%)}
+html[data-theme="light"] body.tet #tetLayer{display:block}
+html[data-theme="light"] body.tet .wrap{position:relative;z-index:1}
+html[data-theme="light"] body.tet .card{background:rgba(255,255,255,.3)}
 </style>
 </head>
 <body>
@@ -1076,6 +1090,59 @@ body:not(.admin) .stat,body:not(.admin) #live{display:none}
   lookup(); refresh();
   initStore(); refresh();
 
+  // ---- giao diện Tết (hoa đào, hoa mai mờ làm nền), tự bật theo ngày
+  (function(){
+    var q = /[?&]tet=(\d)/.exec(location.search), on;
+    if (q) on = q[1] === '1';
+    else { var n = new Date(), t = n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate(); on = t >= 20270120 && t <= 20270220; }
+    if (!on) return;
+    var PD = 'M0 0 C-30 -14 -34 -44 -14 -56 C-8 -60 -3 -57 0 -52 C3 -57 8 -60 14 -56 C34 -44 30 -14 0 0Z';
+    var PM = 'M0 0 C-24 -14 -26 -46 0 -58 C26 -46 24 -14 0 0Z';
+    var DEFS = '<defs><radialGradient id="tetMg" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffd24d"/></radialGradient>' +
+      '<radialGradient id="tetPg" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#ff7fa3"/><stop offset="1" stop-color="#ffd0dd"/></radialGradient></defs>';
+    function bloom(x, y, sc, rot, m){
+      var o = '', i, k, a;
+      for (i = 0; i < 5; i++) o += '<g transform="translate(' + x + ' ' + y + ') rotate(' + (i * 72 + rot) + ') scale(' + sc + ')"><path d="' + (m ? PM : PD) + '" fill="url(#' + (m ? 'tetMg' : 'tetPg') + ')"/></g>';
+      o += '<circle cx="' + x + '" cy="' + y + '" r="' + (7 * sc) + '" fill="' + (m ? '#e8a317' : '#fff1a8') + '"/>';
+      for (k = 0; k < 8; k++){ a = k * Math.PI / 4; o += '<circle cx="' + (x + Math.cos(a) * 16 * sc) + '" cy="' + (y + Math.sin(a) * 16 * sc) + '" r="' + (2 * sc) + '" fill="' + (m ? '#b3121f' : '#e0556f') + '"/>'; }
+      return o;
+    }
+    function svg(vb, inner){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '">' + DEFS + inner + '</svg>'; }
+    var ART = {
+      cd: function(){
+        var L = [[300,110,1.15,10],[212,58,.8,30],[160,262,1.05,0],[88,330,.75,20],[235,170,.6,40],[120,420,.6,15]], s = '';
+        s += '<path d="M400 40 C300 90 250 150 170 250 C130 300 90 380 60 520" stroke="#7a4a3a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M270 140 C240 120 220 90 210 60" stroke="#7a4a3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M190 270 C150 270 120 290 90 330" stroke="#7a4a3a" stroke-width="4" fill="none" stroke-linecap="round"/>';
+        L.forEach(function(b){ s += bloom(b[0], b[1], b[2], b[3], 0); });
+        return svg('0 0 400 520', s);
+      },
+      cnd: function(){ return svg('0 0 200 120', '<path d="M0 110 C60 90 120 60 200 14" stroke="#7a4a3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M90 76 C100 60 108 52 112 40" stroke="#7a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>' + bloom(60, 82, .48, 0, 0) + bloom(112, 52, .5, 30, 0) + bloom(160, 28, .45, 10, 0) + bloom(30, 98, .3, 20, 0) + bloom(130, 70, .3, 40, 0)); },
+      hd:  function(){ return svg('-32 -32 64 64', bloom(0, 0, .5, 0, 0)); },
+      hdl: function(){ return svg('-32 -32 64 64', bloom(0, 0, .5, 10, 0)); },
+      hm:  function(){ return svg('-32 -32 64 64', bloom(0, 0, .5, 0, 1)); }
+    };
+    // [loại, x% ngang, y% dọc, cỡ % bề ngang, xoay độ, độ đậm %, nhòe px]
+    var ITEMS = [
+      ['cd', 51.9, 86.4, 86, -107, 80, 1],
+      ['hd', 83, 8.9, 32, 0, 100, 0],
+      ['hdl', 62.8, 17.5, 54, 0, 100, 0],
+      ['cnd', 89.6, 62, 60, -41, 85, .5],
+      ['hd', 94.1, 18.5, 27, 0, 100, 0],
+      ['hdl', 1, 43.9, 50, 0, 70, 0],
+      ['hm', 93.7, 40.2, 40, 39, 40, .5],
+      ['hm', 6, 14.1, 40, -31, 35, 0]
+    ];
+    var layer = document.createElement('div');
+    layer.id = 'tetLayer'; layer.setAttribute('aria-hidden', 'true');
+    ITEMS.forEach(function(it){
+      var d = document.createElement('div');
+      d.className = 'it';
+      d.style.cssText = 'left:' + it[1] + '%;top:' + it[2] + '%;width:' + it[3] + '%;opacity:' + (it[5] / 100) + ';filter:' + (it[6] ? 'blur(' + it[6] + 'px)' : 'none') + ';transform:translate(-50%,-50%) rotate(' + it[4] + 'deg)';
+      d.innerHTML = ART[it[0]]();
+      layer.appendChild(d);
+    });
+    document.body.insertBefore(layer, document.body.firstChild);
+    document.body.classList.add('tet');
+  })();
   // ---- dữ liệu có sẵn trong repo: data.xlsx (hoặc data.csv) cùng thư mục với trang này
   if (/[?&]admin=1/.test(location.search)) document.body.classList.add('admin');
   function applyPreset(){
