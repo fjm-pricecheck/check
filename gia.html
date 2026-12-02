@@ -62,6 +62,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .btn svg{width:18px;height:18px;flex:none}
 .prod{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--bg)}
 .prod .nm{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.prod .nm .dvt{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--tag);color:var(--tag-ink);font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.04em;vertical-align:middle;white-space:nowrap}
 .prod .cd{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .tag{background:var(--tag);color:var(--tag-ink);border-radius:6px;padding:4px 10px;text-align:right;flex:none}
 .tag small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
@@ -638,10 +639,12 @@ body:not(.admin) .stat,body:not(.admin) #live{display:none}
     if (!k){ p.hidden = true; $('btnWatch').hidden = true; liveDiff(); return; }
     p.hidden = false;
     if (found){
+      var un = String(found.u || '').trim();
       $('pName').textContent = found.n || '(không có tên)';
+      if (un){ var chip = document.createElement('span'); chip.className = 'dvt'; chip.textContent = 'ĐVT: ' + un; $('pName').appendChild(chip); }
       $('pCode').textContent = found.nb ? 'Item ' + found.c : found.c;
-      $('pRef').textContent = found.np != null ? fmt(found.np) : '-';
-      $('pPromo').textContent = found.pp ? 'KM ' + fmt(found.pp) : '';
+      $('pRef').textContent = found.np != null ? fmt(found.np) + (un ? ' / ' + un : '') : '-';
+      $('pPromo').textContent = found.pp ? 'KM ' + fmt(found.pp) + (un ? ' / ' + un : '') : '';
       $('pTag').style.visibility = 'visible';
       $('btnWatch').hidden = false; $('btnWatch').textContent = watch[wkey(found.c)] ? 'Bỏ khỏi danh sách cần check' : 'Thêm vào danh sách cần check';
     } else {
