@@ -182,12 +182,12 @@ body:not(.admin) .stat,body:not(.admin) #live{display:none}
   body.tet{background:linear-gradient(180deg,#fbeef0 0%,#f7e3e6 100%)}
   body.tet #tetLayer{display:block}
   body.tet .wrap{position:relative;z-index:1}
-  body.tet .card{background:rgba(255,255,255,.83)}
+  body.tet .card{background:rgba(255,255,255,.66)}
 }
 html[data-theme="light"] body.tet{background:linear-gradient(180deg,#fbeef0 0%,#f7e3e6 100%)}
 html[data-theme="light"] body.tet #tetLayer{display:block}
 html[data-theme="light"] body.tet .wrap{position:relative;z-index:1}
-html[data-theme="light"] body.tet .card{background:rgba(255,255,255,.83)}
+html[data-theme="light"] body.tet .card{background:rgba(255,255,255,.66)}
 </style>
 </head>
 <body>
@@ -1118,16 +1118,20 @@ html[data-theme="light"] body.tet .card{background:rgba(255,255,255,.83)}
       cnd: function(){ return svg('0 0 200 120', '<path d="M0 110 C60 90 120 60 200 14" stroke="#7a4a3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M90 76 C100 60 108 52 112 40" stroke="#7a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>' + bloom(60, 82, .48, 0, 0) + bloom(112, 52, .5, 30, 0) + bloom(160, 28, .45, 10, 0) + bloom(30, 98, .3, 20, 0) + bloom(130, 70, .3, 40, 0)); },
       hd:  function(){ return svg('-32 -32 64 64', bloom(0, 0, .5, 0, 0)); },
       hdl: function(){ return svg('-32 -32 64 64', bloom(0, 0, .5, 10, 0)); },
-      hm:  function(){ return svg('-32 -32 64 64', bloom(0, 0, .5, 0, 1)); }
+      hm:  function(){ return svg('-32 -32 64 64', bloom(0, 0, .5, 0, 1)); },
+      hml: function(){ return svg('-32 -32 64 64', bloom(0, 0, .5, 10, 1)); }
     };
     // [loại, x% ngang, y% dọc, cỡ % bề ngang, xoay độ, độ đậm %, nhòe px]
     var ITEMS = [
-      ['cnd', 47.6, 85.1, 116, 53, 85, .5],
-      ['hd', 60, 12.8, 58, -30, 100, 0],
-      ['hdl', 58, 48, 30, 0, 70, 1.5],
-      ['hd', 89.3, 10.6, 38, -35, 100, 0],
-      ['hd', 71.2, 21.1, 32, -35, 95, 0]
+      ['cnd', 34.7, 87.1, 151, 42, 85, .5],
+      ['hdl', 77.9, 9.6, 58, -40, 70, 0],
+      ['hd', 52.1, 18.4, 29, -24, 100, 0],
+      ['hdl', 85.9, 23.7, 36, -45, 100, 0],
+      ['hm', 17.1, 97, 36, -50, 79, 0],
+      ['hml', 94.3, 51.3, 40, -72, 82, 0],
+      ['hm', 3.9, 3.6, 52, 39, 67, 0]
     ];
+
 
     var layer = document.createElement('div');
     layer.id = 'tetLayer'; layer.setAttribute('aria-hidden', 'true');
