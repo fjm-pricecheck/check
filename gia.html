@@ -179,15 +179,15 @@ body:not(.admin) .stat,body:not(.admin) #live{display:none}
 #tetLayer .it{position:absolute}
 #tetLayer .it svg{display:block;width:100%;height:auto}
 @media (prefers-color-scheme: light){
-  body.tet{background:linear-gradient(180deg,#fbf1dc 0%,#f6e6c2 100%)}
+  body.tet{background:linear-gradient(180deg,#fbeef0 0%,#f7e3e6 100%)}
   body.tet #tetLayer{display:block}
   body.tet .wrap{position:relative;z-index:1}
-  body.tet .card{background:rgba(255,255,255,.3)}
+  body.tet .card{background:rgba(255,255,255,.83)}
 }
-html[data-theme="light"] body.tet{background:linear-gradient(180deg,#fbf1dc 0%,#f6e6c2 100%)}
+html[data-theme="light"] body.tet{background:linear-gradient(180deg,#fbeef0 0%,#f7e3e6 100%)}
 html[data-theme="light"] body.tet #tetLayer{display:block}
 html[data-theme="light"] body.tet .wrap{position:relative;z-index:1}
-html[data-theme="light"] body.tet .card{background:rgba(255,255,255,.3)}
+html[data-theme="light"] body.tet .card{background:rgba(255,255,255,.83)}
 </style>
 </head>
 <body>
@@ -1122,15 +1122,13 @@ html[data-theme="light"] body.tet .card{background:rgba(255,255,255,.3)}
     };
     // [loại, x% ngang, y% dọc, cỡ % bề ngang, xoay độ, độ đậm %, nhòe px]
     var ITEMS = [
-      ['cd', 51.9, 86.4, 86, -107, 80, 1],
-      ['hd', 83, 8.9, 32, 0, 100, 0],
-      ['hdl', 62.8, 17.5, 54, 0, 100, 0],
-      ['cnd', 89.6, 62, 60, -41, 85, .5],
-      ['hd', 94.1, 18.5, 27, 0, 100, 0],
-      ['hdl', 1, 43.9, 50, 0, 70, 0],
-      ['hm', 93.7, 40.2, 40, 39, 40, .5],
-      ['hm', 6, 14.1, 40, -31, 35, 0]
+      ['cnd', 47.6, 85.1, 116, 53, 85, .5],
+      ['hd', 60, 12.8, 58, -30, 100, 0],
+      ['hdl', 58, 48, 30, 0, 70, 1.5],
+      ['hd', 89.3, 10.6, 38, -35, 100, 0],
+      ['hd', 71.2, 21.1, 32, -35, 95, 0]
     ];
+
     var layer = document.createElement('div');
     layer.id = 'tetLayer'; layer.setAttribute('aria-hidden', 'true');
     ITEMS.forEach(function(it){
